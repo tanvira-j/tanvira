@@ -1,6 +1,7 @@
 import type { PortableTextBlock } from "@portabletext/react"
 
 import type { ProductCardData } from "@/components/storefront/product-card"
+import type { ACTIVE_BANNERS_QUERY_RESULT } from "@/sanity.types"
 
 export interface SanityImage {
   url: string
@@ -13,14 +14,7 @@ export interface Category {
   slug: string
 }
 
-export interface Banner {
-  id: string
-  image: SanityImage
-  headline: string
-  subtext?: string
-  ctaLabel?: string
-  ctaLink?: string
-}
+export type Banner = ACTIVE_BANNERS_QUERY_RESULT[number]
 
 export interface ProductDetail extends ProductCardData {
   description: PortableTextBlock[]

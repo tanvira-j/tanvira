@@ -7,18 +7,18 @@ import { defineQuery } from "next-sanity"
  */
 export const productCardFields = /* groq */ `{
   "id": _id,
-  name,
-  "slug": slug.current,
-  "price": round(price * 100),
+  "name": coalesce(name, ""),
+  "slug": coalesce(slug.current, ""),
+  "price": coalesce(round(price * 100), 0),
   "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),
-  "images": images[]{ "url": asset->url, alt },
-  isBundle,
-  stock,
+  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, "") }, []),
+  "isBundle": coalesce(isBundle, false),
+  "stock": coalesce(stock, 0),
   "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)
 }`
 
 /**
- * Paginated at the GROQ level via [$offset...$offset+$limit] — this fetches
+ * Paginated at the GROQ level with literal slice bounds — this fetches
  * only one page's worth of documents from Sanity, not the whole catalog,
  * so it stays cheap as the product count grows. `total` comes back in the
  * same round trip so the page can render "Page X of Y" / disable Next
@@ -31,17 +31,31 @@ export const productCardFields = /* groq */ `{
 const productsFilter = /* groq */ `_type == "product" && isActive == true
     && (!defined($categorySlug) || category->slug.current == $categorySlug)`
 
-const paginatedProducts = (orderClause: string) =>
-  defineQuery(`
+export const PRODUCTS_QUERY_NEWEST = defineQuery(`
+  {
+    "items": *[${productsFilter}] | order(_createdAt desc) [0...8] ${productCardFields},
+    "total": count(*[${productsFilter}])
+  }
+`)
+
+export function paginatedProductsQuery(
+  sort: "newest" | "price-asc" | "price-desc",
+  start: number,
+  end: number,
+) {
+  const orderClause = {
+    newest: "_createdAt desc",
+    "price-asc": "price asc",
+    "price-desc": "price desc",
+  }[sort]
+
+  return defineQuery(`
     {
-      "items": *[${productsFilter}] | order(${orderClause}) [$offset...$offset + $limit] ${productCardFields},
+      "items": *[${productsFilter}] | order(${orderClause}) [${start}...${end}] ${productCardFields},
       "total": count(*[${productsFilter}])
     }
   `)
-
-export const PRODUCTS_QUERY_NEWEST = paginatedProducts("_createdAt desc")
-export const PRODUCTS_QUERY_PRICE_ASC = paginatedProducts("price asc")
-export const PRODUCTS_QUERY_PRICE_DESC = paginatedProducts("price desc")
+}
 
 export const PRODUCT_BY_SLUG_QUERY = defineQuery(`
   *[_type == "product" && slug.current == $slug && isActive == true][0]{

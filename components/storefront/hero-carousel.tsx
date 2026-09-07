@@ -17,7 +17,9 @@ import type { Banner } from "@/lib/sanity/types"
 
 const DEFAULT_SLIDE: Banner = {
   id: "default",
-  image: { url: "" },
+  image: { url: "", alt: null },
+  subtext:
+    "Discover our curated collection of premium products, designed to elevate your everyday experience.",
   headline: "Everyday elegance, made accessible",
   ctaLabel: "Shop Now",
   ctaLink: "/products",
@@ -30,7 +32,9 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
   const slides = banners.length > 0 ? banners : [DEFAULT_SLIDE]
   const [api, setApi] = React.useState<CarouselApi>()
   const [current, setCurrent] = React.useState(0)
-  const [autoplay] = React.useState(() => Autoplay({ delay: 6000, stopOnInteraction: false }))
+  const [autoplay] = React.useState(() =>
+    Autoplay({ delay: 6000, stopOnInteraction: false })
+  )
 
   React.useEffect(() => {
     if (!api) return
@@ -42,7 +46,11 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
   }, [api])
 
   return (
-    <Carousel setApi={setApi} opts={{ loop: slides.length > 1 }} plugins={[autoplay]}>
+    <Carousel
+      setApi={setApi}
+      opts={{ loop: slides.length > 1 }}
+      plugins={[autoplay]}
+    >
       <CarouselContent className="ml-0">
         {slides.map((banner) => (
           <CarouselItem key={banner.id} className="pl-0">
@@ -61,7 +69,9 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
               onClick={() => api?.scrollTo(index)}
               className={cn(
                 "h-1.5 rounded-full transition-all",
-                index === current ? "w-6 bg-white" : "w-1.5 bg-white/50 hover:bg-white/80",
+                index === current
+                  ? "w-6 bg-white"
+                  : "w-1.5 bg-white/50 hover:bg-white/80"
               )}
             />
           ))}
@@ -77,19 +87,31 @@ function HeroSlide({ banner }: { banner: Banner }) {
       {banner.image?.url ? (
         <Image
           src={banner.image.url}
-          alt={banner.image.alt ?? banner.headline}
+          alt={banner.image.alt ?? banner.headline ?? ""}
           fill
           priority
+          loading="eager"
           className="object-cover"
         />
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/15 to-transparent" />
       <div className="relative mx-auto max-w-2xl px-4 text-center text-white">
-        <h1 className="font-heading text-4xl font-medium sm:text-5xl">{banner.headline}</h1>
-        {banner.subtext ? <p className="mt-4 text-base text-white/90">{banner.subtext}</p> : null}
+        <h1 className="font-heading text-4xl font-medium sm:text-5xl">
+          {banner.headline}
+        </h1>
+        {banner.subtext ? (
+          <p className="mt-4 text-base text-white/90">{banner.subtext}</p>
+        ) : null}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Button asChild size="lg" variant="secondary" className="rounded-full px-8 shadow-lg">
-            <Link href={banner.ctaLink ?? "/products"}>{banner.ctaLabel ?? "Shop Now"}</Link>
+          <Button
+            asChild
+            size="lg"
+            variant="secondary"
+            className="rounded-full px-8 shadow-lg"
+          >
+            <Link href={banner.ctaLink ?? "/products"}>
+              {banner.ctaLabel ?? "Shop Now"}
+            </Link>
           </Button>
           <Button
             asChild

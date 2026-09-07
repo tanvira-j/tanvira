@@ -13,13 +13,19 @@ export function CartLineItemRow({ item }: { item: CartItem }) {
     <div className="flex gap-3 border-b border-border py-4 last:border-0 sm:gap-4">
       <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-muted">
         {item.image ? (
-          <Image src={item.image} alt={item.name} fill className="object-cover" />
+          <Image
+            src={item.image}
+            alt={item.name}
+            fill
+            sizes="80px"
+            className="object-cover"
+          />
         ) : null}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between">
         <div className="flex items-start justify-between gap-2">
-          <p className="min-w-0 flex-1 text-sm break-words text-foreground">{item.name}</p>
+          <p className="min-w-0 flex-1 text-sm wrap-break-word text-foreground">{item.name}</p>
           <button
             type="button"
             onClick={() => removeItem(item.productId)}

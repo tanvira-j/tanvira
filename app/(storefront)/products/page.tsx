@@ -5,21 +5,13 @@ import { cn } from "@/lib/utils"
 import { sanityFetch } from "@/sanity/lib/live"
 import {
   CATEGORIES_QUERY,
-  PRODUCTS_QUERY_NEWEST,
-  PRODUCTS_QUERY_PRICE_ASC,
-  PRODUCTS_QUERY_PRICE_DESC,
+  paginatedProductsQuery,
 } from "@/lib/sanity/queries"
 import type { Category, PaginatedProducts } from "@/lib/sanity/types"
 
 type SortOption = "newest" | "price-asc" | "price-desc"
 
 const PAGE_SIZE = 12
-
-const QUERY_BY_SORT = {
-  newest: PRODUCTS_QUERY_NEWEST,
-  "price-asc": PRODUCTS_QUERY_PRICE_ASC,
-  "price-desc": PRODUCTS_QUERY_PRICE_DESC,
-} as const
 
 export default async function ProductListingPage({
   searchParams,
@@ -35,8 +27,8 @@ export default async function ProductListingPage({
   const [categoriesResult, productsResult] = await Promise.all([
     sanityFetch({ query: CATEGORIES_QUERY }),
     sanityFetch({
-      query: QUERY_BY_SORT[sortOption],
-      params: { categorySlug: category ?? null, offset, limit: PAGE_SIZE },
+      query: paginatedProductsQuery(sortOption, offset, offset + PAGE_SIZE),
+      params: { categorySlug: category ?? null },
     }),
   ])
 
