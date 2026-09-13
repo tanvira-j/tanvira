@@ -52,3 +52,67 @@ function shipOrder({ orderId, trackingUrl }: ShipOrderInput) {
 export function useShipOrder() {
   return useMutation({ mutationFn: shipOrder })
 }
+
+interface UpdateOrderStatusInput {
+  orderId: string
+  status: string
+  note?: string
+}
+
+function updateOrderStatus({ orderId, status, note }: UpdateOrderStatusInput) {
+  return fetchJson(`/api/orders/${orderId}/status`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status, note }),
+  })
+}
+
+export function useUpdateOrderStatus() {
+  return useMutation({ mutationFn: updateOrderStatus })
+}
+
+interface SchedulePickupInput {
+  orderId: string
+  pickupDate?: string
+}
+
+function schedulePickup({ orderId, pickupDate }: SchedulePickupInput) {
+  return fetchJson(`/api/orders/${orderId}/pickup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pickupDate }),
+  })
+}
+
+export function useSchedulePickup() {
+  return useMutation({ mutationFn: schedulePickup })
+}
+
+function scheduleReturnPickup({ orderId, pickupDate }: SchedulePickupInput) {
+  return fetchJson(`/api/orders/${orderId}/return-pickup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pickupDate }),
+  })
+}
+
+export function useScheduleReturnPickup() {
+  return useMutation({ mutationFn: scheduleReturnPickup })
+}
+
+interface RefundOrderInput {
+  orderId: string
+  amount?: number
+}
+
+function refundOrder({ orderId, amount }: RefundOrderInput) {
+  return fetchJson(`/api/orders/${orderId}/refund`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ amount }),
+  })
+}
+
+export function useRefundOrder() {
+  return useMutation({ mutationFn: refundOrder })
+}

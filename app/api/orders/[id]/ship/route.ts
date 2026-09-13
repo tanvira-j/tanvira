@@ -39,7 +39,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 
   // Only a confirmed order can be shipped — also keeps this idempotent
-  // against a retried request (order_status_history has one row per status).
+  // against a retried request (a retry after success 409s here instead of
+  // inserting a duplicate history row).
   if (order.status !== "confirmed") {
     return apiError(
       409,
