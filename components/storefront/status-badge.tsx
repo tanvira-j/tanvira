@@ -30,7 +30,7 @@ export const STATUS_STYLES: Record<OrderStatus, string> = {
 export const STATUS_LABELS: Record<OrderStatus, string> = {
   placed: "Placed",
   confirmed: "Confirmed",
-  shipped: "Shipped",
+  shipped: "In transit",
   delivered: "Delivered",
   cancelled: "Cancelled",
   refunded: "Refunded",

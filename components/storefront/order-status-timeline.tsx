@@ -1,10 +1,18 @@
-import { Check } from "lucide-react"
+import {
+  Ban,
+  Check,
+  CheckCircle2,
+  ExternalLink,
+  IndianRupee,
+  PauseCircle,
+  RotateCcw,
+  Truck,
+  XCircle,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { formatDate } from "@/lib/format"
 import { STATUS_LABELS, type OrderStatus } from "@/components/storefront/status-badge"
-
-const HAPPY_PATH: OrderStatus[] = ["placed", "confirmed", "shipped", "delivered"]
 
 export interface TimelineEntry {
   status: OrderStatus
@@ -12,89 +20,113 @@ export interface TimelineEntry {
   note: string | null
 }
 
+const ICONS: Record<OrderStatus, typeof Check> = {
+  placed: Check,
+  confirmed: Check,
+  shipped: Truck,
+  delivered: CheckCircle2,
+  cancelled: XCircle,
+  refunded: IndianRupee,
+  payment_failed: Ban,
+  on_hold: PauseCircle,
+  return_requested: RotateCcw,
+  return_picked_up: Truck,
+  returned: CheckCircle2,
+}
+
+// Colour treatment per status — cancelled/payment_failed read as errors,
+// on_hold as a caution/pause, refunded as its own (money-adjacent) accent,
+// everything else as normal progress.
+const TONE: Record<OrderStatus, string> = {
+  placed: "border-primary bg-primary text-primary-foreground",
+  confirmed: "border-primary bg-primary text-primary-foreground",
+  shipped: "border-primary bg-primary text-primary-foreground",
+  delivered: "border-success bg-success text-success-foreground",
+  return_picked_up: "border-primary bg-primary text-primary-foreground",
+  returned: "border-success bg-success text-success-foreground",
+  return_requested: "border-secondary bg-secondary text-secondary-foreground",
+  on_hold: "border-amber-500 bg-amber-500 text-white",
+  cancelled: "border-destructive bg-destructive text-destructive-foreground",
+  payment_failed: "border-destructive bg-destructive text-destructive-foreground",
+  refunded: "border-emerald-600 bg-emerald-600 text-white",
+}
+
 export function OrderStatusTimeline({
-  status,
   timeline,
+  trackingUrl,
 }: {
-  status: OrderStatus
   timeline: TimelineEntry[]
+  trackingUrl?: string | null
 }) {
-  // Latest entry per status — an admin override or on_hold can revisit a
-  // status more than once, so the happy-path bar shows the most recent time.
-  const latestByStatus = new Map<OrderStatus, TimelineEntry>()
-  for (const entry of timeline) {
-    latestByStatus.set(entry.status, entry)
+  if (timeline.length === 0) {
+    return <p className="text-sm text-muted-foreground">No status updates yet.</p>
   }
 
-  const currentIndex = HAPPY_PATH.indexOf(status)
-  const extraEvents = timeline.filter((entry) => !HAPPY_PATH.includes(entry.status))
+  // Most recent first — the current state should be the first thing read,
+  // not the last.
+  const reversed = [...timeline].reverse()
 
   return (
-    <div className="space-y-6">
-      <ol className="flex items-center" aria-label="Order status">
-        {HAPPY_PATH.map((step, i) => {
-          const entry = latestByStatus.get(step)
-          const done = currentIndex >= 0 ? i <= currentIndex : !!entry
-          const isLast = i === HAPPY_PATH.length - 1
+    <ol className="space-y-0">
+      {reversed.map((entry, i) => {
+        const isCurrent = i === 0
+        const isLast = i === reversed.length - 1
+        const Icon = ICONS[entry.status]
+        const isRefund = entry.status === "refunded"
 
-          return (
-            <li key={step} className="flex flex-1 items-center last:flex-none">
-              <div className="flex flex-col items-center gap-1.5">
-                <div
-                  className={cn(
-                    "flex size-7 items-center justify-center rounded-full border-2 text-xs font-medium transition-colors duration-200",
-                    done
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card text-muted-foreground",
-                  )}
-                  aria-current={i === currentIndex ? "step" : undefined}
-                >
-                  {done ? <Check className="size-3.5" /> : i + 1}
-                </div>
-                <span
-                  className={cn(
-                    "text-[11px] capitalize",
-                    done ? "text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  {step}
+        return (
+          <li key={i} className="flex gap-3">
+            <div className="flex flex-col items-center">
+              <div
+                className={cn(
+                  "flex shrink-0 items-center justify-center rounded-full border-2",
+                  isCurrent ? "size-8" : "size-6",
+                  TONE[entry.status],
+                )}
+              >
+                <Icon className={isCurrent ? "size-4" : "size-3"} />
+              </div>
+              {!isLast && <div className="w-0.5 flex-1 bg-border" />}
+            </div>
+
+            <div className={cn("min-w-0 flex-1", !isLast && "pb-5")}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={cn("text-sm", isCurrent ? "font-semibold" : "font-medium")}>
+                  {STATUS_LABELS[entry.status]}
                 </span>
-                {entry ? (
-                  <span className="text-[10px] text-muted-foreground">
-                    {formatDate(entry.changedAt)}
+                {isCurrent ? (
+                  <span className="text-[10px] tracking-wide text-muted-foreground uppercase">
+                    Current
                   </span>
                 ) : null}
               </div>
-              {!isLast && (
-                <div
-                  className={cn(
-                    "mx-2 h-0.5 flex-1 transition-colors duration-200",
-                    i < currentIndex ? "bg-primary" : "bg-border",
-                  )}
-                />
-              )}
-            </li>
-          )
-        })}
-      </ol>
+              <span className="text-xs text-muted-foreground">{formatDate(entry.changedAt)}</span>
 
-      {extraEvents.length > 0 ? (
-        <ul className="space-y-2 border-t border-border pt-4 text-sm">
-          {extraEvents.map((entry, i) => (
-            <li key={i} className="flex flex-col gap-0.5">
-              <div className="flex items-center justify-between">
-                <span className="font-medium">{STATUS_LABELS[entry.status]}</span>
-                <span className="text-xs text-muted-foreground">
-                  {formatDate(entry.changedAt)}
-                </span>
-              </div>
               {entry.note ? (
-                <span className="text-xs text-muted-foreground">{entry.note}</span>
+                <p
+                  className={cn(
+                    "mt-1 text-xs text-muted-foreground",
+                    isRefund && "rounded-md bg-muted p-2",
+                  )}
+                >
+                  {entry.note}
+                </p>
               ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+
+              {entry.status === "shipped" && trackingUrl ? (
+                <a
+                  href={trackingUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-xs text-primary underline underline-offset-4"
+                >
+                  Track package <ExternalLink className="size-3" />
+                </a>
+              ) : null}
+            </div>
+          </li>
+        )
+      })}
+    </ol>
   )
 }
