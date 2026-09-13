@@ -8,6 +8,7 @@ import {
   timestamp,
   jsonb,
   uniqueIndex,
+  index,
   serial,
 } from "drizzle-orm/pg-core"
 
@@ -43,6 +44,11 @@ export const orderStatusEnum = pgEnum("order_status", [
   "delivered",
   "cancelled",
   "refunded",
+  "payment_failed",
+  "on_hold",
+  "return_requested",
+  "return_picked_up",
+  "returned",
 ])
 
 export const discountTypeEnum = pgEnum("discount_type", ["flat", "percent"])
@@ -95,6 +101,12 @@ export const orders = pgTable("orders", {
   // Required by the /api/orders/[id]/ship route before an order can move to
   // "shipped" — surfaced to the customer as a "Track package" link.
   trackingUrl: text("tracking_url"),
+  // Delhivery pickup scheduling (lib/delivery) — null until the first
+  // "Schedule pickup" call for this order.
+  courierPartner: text("courier_partner"),
+  waybillNumber: text("waybill_number"),
+  returnWaybillNumber: text("return_waybill_number"),
+  pickupScheduledDate: text("pickup_scheduled_date"), // date-only, Delhivery's format
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 })
@@ -112,9 +124,12 @@ export const orderStatusHistory = pgTable(
     note: text("note"), // optional, e.g. "Shipped via BlueDart, AWB 1234"
   },
   (table) => [
-    // An order passes through a given status once — also what makes the
-    // seed script's history insert idempotent against re-runs.
-    uniqueIndex("order_status_history_order_id_status_uidx").on(table.orderId, table.status),
+    // Not unique: on_hold can recur, a refund can be noted before the
+    // webhook confirms it, and free-form admin overrides can repeat a
+    // status. Idempotency for retried writes (webhook, /ship, /status,
+    // /pickup, /return-pickup) is instead an explicit "skip insert if
+    // order.status already equals the target" check in each route.
+    index("order_status_history_order_id_idx").on(table.orderId),
   ],
 )
 

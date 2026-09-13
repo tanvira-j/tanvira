@@ -7,6 +7,8 @@
  * separately in sanity/seed.ts, which needs a SANITY_API_TOKEN this repo
  * doesn't have configured — run that once a write token is available.
  */
+import { and, eq } from "drizzle-orm"
+
 import { db } from "./index"
 import { addresses, orderStatusHistory, orders, promoRedemptions, user } from "./schema"
 
@@ -118,13 +120,17 @@ async function seed() {
         ? ["placed", o.status]
         : STATUS_SEQUENCE.slice(0, STATUS_SEQUENCE.indexOf(o.status) + 1)
 
+    // No unique constraint on (orderId, status) anymore (admin overrides and
+    // on_hold can legitimately repeat a status) — check for an existing row
+    // instead of onConflictDoNothing, so re-running the seed stays idempotent.
     for (const status of history) {
-      await db
-        .insert(orderStatusHistory)
-        .values({ orderId: o.id, status })
-        .onConflictDoNothing({
-          target: [orderStatusHistory.orderId, orderStatusHistory.status],
-        })
+      const [existing] = await db
+        .select({ id: orderStatusHistory.id })
+        .from(orderStatusHistory)
+        .where(and(eq(orderStatusHistory.orderId, o.id), eq(orderStatusHistory.status, status)))
+      if (!existing) {
+        await db.insert(orderStatusHistory).values({ orderId: o.id, status })
+      }
     }
 
     if (o.promoCode) {

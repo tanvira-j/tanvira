@@ -64,6 +64,13 @@
       "when": 1788602286145,
       "tag": "0008_charming_taskmaster",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1789300955782,
+      "tag": "0009_add_order_status_extensions",
+      "breakpoints": true
     }
   ]
 }
