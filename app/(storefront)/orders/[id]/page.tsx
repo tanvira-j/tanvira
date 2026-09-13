@@ -28,7 +28,7 @@ export default async function OrderStatusPage({
       </p>
 
       <div className="mb-8 rounded-lg border border-border p-6">
-        <OrderStatusTimeline status={order.status} />
+        <OrderStatusTimeline status={order.status} timeline={order.timeline} />
       </div>
 
       {order.trackingUrl ? (
