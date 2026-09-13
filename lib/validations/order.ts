@@ -55,3 +55,47 @@ export const shipOrderSchema = z.object({
 })
 
 export type ShipOrderInput = z.infer<typeof shipOrderSchema>
+
+// Kept in sync with db/schema.ts's orderStatusEnum values.
+export const orderStatusValues = [
+  "placed",
+  "confirmed",
+  "shipped",
+  "delivered",
+  "cancelled",
+  "refunded",
+  "payment_failed",
+  "on_hold",
+  "return_requested",
+  "return_picked_up",
+  "returned",
+] as const
+
+// Free-form admin override (see app/api/orders/[id]/status/route.ts) — any
+// current status to any target status is accepted, no transition guard.
+export const updateOrderStatusSchema = z.object({
+  status: z.enum(orderStatusValues),
+  note: z.string().trim().max(500).optional(),
+})
+
+export type UpdateOrderStatusInput = z.infer<typeof updateOrderStatusSchema>
+
+// pickupDate is optional — "if possible allow to select pickup date" — and
+// date-only (Delhivery pickup requests are per-day, not per-time).
+export const schedulePickupSchema = z.object({
+  pickupDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "pickupDate must be in YYYY-MM-DD format")
+    .optional(),
+})
+
+export type SchedulePickupInput = z.infer<typeof schedulePickupSchema>
+
+// amount is in paise; omitted means "refund the full remaining balance"
+// (order.total - order.refundedAmount) — see app/api/orders/[id]/refund/route.ts.
+export const refundOrderSchema = z.object({
+  amount: z.number().int().positive().optional(),
+})
+
+export type RefundOrderInput = z.infer<typeof refundOrderSchema>

@@ -26,6 +26,7 @@ export async function getOrderWithTimeline(id: string) {
     .select({
       status: orderStatusHistory.status,
       changedAt: orderStatusHistory.changedAt,
+      note: orderStatusHistory.note,
     })
     .from(orderStatusHistory)
     .where(eq(orderStatusHistory.orderId, order.id))
