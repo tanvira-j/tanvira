@@ -1,10 +1,9 @@
-import { ExternalLink } from "lucide-react"
 import { notFound } from "next/navigation"
 
 import { OrderStatusTimeline } from "@/components/storefront/order-status-timeline"
 import { StatusBadge } from "@/components/storefront/status-badge"
-import { Button } from "@/components/ui/button"
 import { formatOrderNumber, formatRupees } from "@/lib/format"
+import { requireOrderAccess } from "@/lib/orders/access"
 import { getOrderWithTimeline } from "@/lib/orders/db"
 
 export default async function OrderStatusPage({
@@ -16,6 +15,7 @@ export default async function OrderStatusPage({
   const order = await getOrderWithTimeline(id)
 
   if (!order) notFound()
+  await requireOrderAccess(order)
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
@@ -28,16 +28,8 @@ export default async function OrderStatusPage({
       </p>
 
       <div className="mb-8 rounded-lg border border-border p-6">
-        <OrderStatusTimeline status={order.status} timeline={order.timeline} />
+        <OrderStatusTimeline timeline={order.timeline} trackingUrl={order.trackingUrl} />
       </div>
-
-      {order.trackingUrl ? (
-        <Button asChild variant="outline" className="mb-8 w-full">
-          <a href={order.trackingUrl} target="_blank" rel="noopener noreferrer">
-            Track package <ExternalLink className="size-4" />
-          </a>
-        </Button>
-      ) : null}
 
       <div className="space-y-2 rounded-lg border border-border p-4 text-sm">
         <p className="mb-2 font-medium">Items</p>

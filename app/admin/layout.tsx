@@ -1,14 +1,10 @@
 import Link from "next/link"
-import { headers } from "next/headers"
-import { redirect } from "next/navigation"
 
 import { AdminNav } from "@/components/admin/admin-nav"
-import { auth } from "@/lib/auth"
+import { requireAdmin } from "@/lib/admin/access"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth.api.getSession({ headers: await headers() })
-  if (!session) redirect("/login")
-  if (session.user.role !== "admin") redirect("/")
+  await requireAdmin()
 
   return (
     <div className="flex min-h-svh flex-col">

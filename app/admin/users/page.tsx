@@ -2,9 +2,10 @@ import { headers } from "next/headers"
 
 import { UsersTable } from "@/components/admin/users-table"
 import { auth } from "@/lib/auth"
+import { requireAdmin } from "@/lib/admin/access"
 
 export default async function AdminUsersPage() {
-  const session = await auth.api.getSession({ headers: await headers() })
+  const session = await requireAdmin()
   const { users } = await auth.api.listUsers({
     query: { limit: 200, sortBy: "createdAt", sortDirection: "desc" },
     headers: await headers(),

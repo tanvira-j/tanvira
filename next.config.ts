@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   // (see infra/Dockerfile) — irrelevant to the default Vercel deployment,
   // which ignores this setting.
   output: "standalone",
+  // Enables next/navigation's forbidden()/unauthorized() — used to gate the
+  // order-detail pages to their owner or an admin (see lib/orders/access.ts).
+  experimental: {
+    authInterrupts: true,
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },

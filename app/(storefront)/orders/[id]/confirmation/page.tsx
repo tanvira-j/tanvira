@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 
 import { OrderConfirmation } from "@/components/storefront/order-confirmation"
+import { requireOrderAccess } from "@/lib/orders/access"
 import { getOrderWithTimeline } from "@/lib/orders/db"
 import { getCashfreeOrder } from "@/lib/payments/cashfree"
 
@@ -16,6 +17,7 @@ export default async function OrderConfirmationPage({
   const order = await getOrderWithTimeline(id)
 
   if (!order) notFound()
+  await requireOrderAccess(order)
 
   // Cashfree's return_url only tells us the customer is back — not the
   // outcome. This is a single read-only status check (never a DB write;
