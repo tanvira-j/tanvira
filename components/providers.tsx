@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 
@@ -18,7 +18,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <NuqsAdapter>
         <QueryClientProvider client={queryClient}>
           <CartProvider>
-            <PromoUrlSync />
+            <Suspense fallback={null}>
+              <PromoUrlSync />
+            </Suspense>
             {children}
           </CartProvider>
         </QueryClientProvider>
