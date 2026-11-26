@@ -17,14 +17,25 @@ function nextBusinessDay(): string {
   return date.toISOString().slice(0, 10)
 }
 
-export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
   if (!(await isAdminRequest(request))) {
-    return apiError(401, "unauthorized", "Missing or invalid admin credentials.")
+    return apiError(
+      401,
+      "unauthorized",
+      "Missing or invalid admin credentials."
+    )
   }
 
   const parsed = schedulePickupSchema.safeParse(await request.json())
   if (!parsed.success) {
-    return apiError(400, "validation_error", parsed.error.issues[0]?.message ?? "Invalid input.")
+    return apiError(
+      400,
+      "validation_error",
+      parsed.error.issues[0]?.message ?? "Invalid input."
+    )
   }
   const pickupDate = parsed.data.pickupDate ?? nextBusinessDay()
 
@@ -40,13 +51,20 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return apiError(
       409,
       "invalid_status_transition",
-      `Order must be "confirmed" to schedule a pickup — it is currently "${order.status}".`,
+      `Order must be "confirmed" to schedule a pickup — it is currently "${order.status}".`
     )
   }
 
-  const [address] = await db.select().from(addresses).where(eq(addresses.id, order.addressId))
+  const [address] = await db
+    .select()
+    .from(addresses)
+    .where(eq(addresses.id, order.addressId))
   if (!address) {
-    return apiError(404, "not_found", "Order's delivery address could not be found.")
+    return apiError(
+      404,
+      "not_found",
+      "Order's delivery address could not be found."
+    )
   }
 
   let waybillNumber = order.waybillNumber
@@ -57,6 +75,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       const shipment = await deliveryProvider.createShipment(order, address)
       waybillNumber = shipment.waybillNumber
       trackingUrl = shipment.trackingUrl
+
+      console.log(
+        `Created Delhivery shipment for order ${order.id} — AWB ${waybillNumber}`
+      )
     }
 
     await deliveryProvider.schedulePickup({
@@ -64,13 +86,23 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       pickupDate,
       packageCount: 1,
     })
+
+    console.log(
+      `Scheduled Delhivery pickup for order ${order.id} — AWB ${waybillNumber} on ${pickupDate}`
+    )
   } catch (err) {
     // Don't touch the order on failure — admin can retry, or fall back to
     // the manual /ship route.
+
+    console.log(
+      `Delhivery pickup scheduling failed for order ${order.id} — AWB ${waybillNumber} on ${pickupDate}:`,
+      err
+    )
+
     return apiError(
       502,
       "delivery_provider_error",
-      err instanceof Error ? err.message : "Delhivery pickup scheduling failed.",
+      err instanceof Error ? err.message : "Delhivery pickup scheduling failed."
     )
   }
 

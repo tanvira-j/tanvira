@@ -1,21 +1,17 @@
 "use client"
 
-import Image from "next/image"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
 import {
   LayoutDashboard,
   LogOut,
   MapPinned,
-  Menu,
   ShoppingBag,
   User,
-  UserRound,
+  UserRound
 } from "lucide-react"
+import Image from "next/image"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 
-import { useCart } from "@/lib/cart/cart-context"
-import { authClient } from "@/lib/auth-client"
-import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   DropdownMenu,
@@ -24,6 +20,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { authClient } from "@/lib/auth-client"
+import { useCart } from "@/lib/cart/cart-context"
+import { cn } from "@/lib/utils"
 
 export function HeaderNav() {
   const router = useRouter()

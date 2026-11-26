@@ -9,7 +9,9 @@ import type { Address, DeliveryProvider, Order } from "./types"
  */
 
 function baseUrl() {
-  return process.env.DELHIVERY_BASE_URL ?? "https://staging-express.delhivery.com"
+  return (
+    process.env.DELHIVERY_BASE_URL ?? "https://staging-express.delhivery.com"
+  )
 }
 
 function authHeaders() {
@@ -39,7 +41,7 @@ export class DelhiveryProvider implements DeliveryProvider {
   // customer's address.
   async createShipment(
     order: Order,
-    address: Address,
+    address: Address
   ): Promise<{ waybillNumber: string; trackingUrl: string }> {
     const shipment = {
       order: order.id,
@@ -49,25 +51,60 @@ export class DelhiveryProvider implements DeliveryProvider {
       add: [address.line1, address.line2].filter(Boolean).join(", "),
       city: address.city,
       state: address.state,
+      country: "India",
       pin: address.pincode,
       phone: address.phone,
       products_desc: order.items.map((i) => i.name).join(", "),
       cod_amount: 0, // Cashfree-prepaid orders only — see PLAN.md scope
       payment_mode: "Prepaid",
+      return_pin: "",
+      return_city: "",
+      return_phone: "",
+      return_add: "",
+      return_state: "",
+      return_country: "",
+      hsn_code: "",
+      seller_add: "",
+      seller_name: "",
+      seller_inv: "",
+      quantity: "",
+      waybill: "86331710000011",
+      shipment_width: "",
+      shipment_height: "",
+      weight: "",
+      seller_gst_tin: "",
+      shipping_mode: "Surface",
+      address_type: "",
     }
 
-    const res = await fetch(`${baseUrl()}/api/cmu/create.json`, {
+    const url = `${baseUrl()}/api/cmu/create.json`
+
+    const payload = {
+      shipments: [shipment],
+      pickup_location: {
+        name: "C/113",
+        add: "B/108, Om shiv chaya, Bhayander",
+        city: "Mumbai",
+        pin_code: 401105,
+        country: "India",
+        phone: "9987057317",
+      },
+    }
+
+    console.log(payload)
+
+    const res = await fetch(url, {
       method: "POST",
       headers: authHeaders(),
-      body: `format=json&data=${encodeURIComponent(
-        JSON.stringify({ shipments: [shipment], pickup_location: { name: pickupLocation() } }),
-      )}`,
+      body: `format=json&data=${encodeURIComponent(JSON.stringify(payload))}`,
     })
 
     const data = await parseJsonResponse(res)
     const packageResult = data?.packages?.[0]
     if (!res.ok || !packageResult?.waybill) {
-      throw new Error(`Delhivery create shipment failed: ${res.status} ${JSON.stringify(data)}`)
+      throw new Error(
+        `Delhivery create shipment failed: ${res.status} ${JSON.stringify(data)}`
+      )
     }
 
     return {
@@ -99,7 +136,9 @@ export class DelhiveryProvider implements DeliveryProvider {
 
     const data = await parseJsonResponse(res)
     if (!res.ok) {
-      throw new Error(`Delhivery schedule pickup failed: ${res.status} ${JSON.stringify(data)}`)
+      throw new Error(
+        `Delhivery schedule pickup failed: ${res.status} ${JSON.stringify(data)}`
+      )
     }
 
     return { confirmed: true }
@@ -110,7 +149,7 @@ export class DelhiveryProvider implements DeliveryProvider {
   async scheduleReturnPickup(
     order: Order,
     address: Address,
-    pickupDate: string,
+    pickupDate: string
   ): Promise<{ returnWaybillNumber: string }> {
     const shipment = {
       order: `${order.id}-return`,
@@ -134,7 +173,7 @@ export class DelhiveryProvider implements DeliveryProvider {
         JSON.stringify({
           shipments: [shipment],
           pickup_location: { name: pickupLocation() },
-        }),
+        })
       )}`,
     })
 
@@ -142,7 +181,7 @@ export class DelhiveryProvider implements DeliveryProvider {
     const packageResult = data?.packages?.[0]
     if (!res.ok || !packageResult?.waybill) {
       throw new Error(
-        `Delhivery schedule return pickup failed: ${res.status} ${JSON.stringify(data)}`,
+        `Delhivery schedule return pickup failed: ${res.status} ${JSON.stringify(data)}`
       )
     }
 
@@ -162,7 +201,9 @@ export class DelhiveryProvider implements DeliveryProvider {
 
     if (!res.ok) {
       const data = await parseJsonResponse(res)
-      throw new Error(`Delhivery cancel shipment failed: ${res.status} ${JSON.stringify(data)}`)
+      throw new Error(
+        `Delhivery cancel shipment failed: ${res.status} ${JSON.stringify(data)}`
+      )
     }
 
     return { cancelled: true }
