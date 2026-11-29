@@ -1,11 +1,10 @@
-import Image from "next/image"
 import { notFound } from "next/navigation"
 
 import { PdpAddToCart } from "@/components/storefront/pdp-add-to-cart"
 import { ProductCard, type ProductCardData } from "@/components/storefront/product-card"
+import { ProductImageGallery } from "@/components/storefront/product-image-gallery"
 import { RichText } from "@/components/storefront/rich-text"
 import { formatRupees } from "@/lib/format"
-import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 import { sanityFetch } from "@/sanity/lib/live"
 import { PRODUCT_BY_SLUG_QUERY, RELATED_PRODUCTS_QUERY } from "@/lib/sanity/queries"
 import type { ProductDetail } from "@/lib/sanity/types"
@@ -37,42 +36,16 @@ export default async function ProductDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
-        <div className="space-y-2">
-          <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
-            {product.images?.[0]?.url ? (
-              <Image
-                src={product.images[0].url}
-                alt={product.images[0].alt ?? product.name}
-                fill
-                priority
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="object-cover"
-                {...getBlurPlaceholderProps(product.images[0].lqip)}
-              />
-            ) : null}
-            {hasDiscount ? (
-              <span className="absolute top-3 left-3 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
-                {discountPercent}% OFF
-              </span>
-            ) : null}
-          </div>
-          {product.images && product.images.length > 1 ? (
-            <div className="flex gap-2 overflow-x-auto">
-              {product.images.slice(1).map((img, i) => (
-                <div
-                  key={i}
-                  className="relative size-16 shrink-0 overflow-hidden rounded-md bg-muted"
-                >
-                  <Image
-                    src={img.url}
-                    alt={img.alt ?? product.name}
-                    fill
-                    className="object-cover"
-                    {...getBlurPlaceholderProps(img.lqip)}
-                  />
-                </div>
-              ))}
-            </div>
+        <div className="relative space-y-2">
+          <ProductImageGallery
+            key={product.slug}
+            images={product.images ?? []}
+            productName={product.name}
+          />
+          {hasDiscount ? (
+            <span className="absolute top-3 left-3 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
+              {discountPercent}% OFF
+            </span>
           ) : null}
         </div>
 
