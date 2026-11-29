@@ -63,17 +63,19 @@ export default async function LandingPage() {
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mb-4 flex items-center justify-between sm:mb-6">
-          <h2 className="font-heading text-xl sm:text-2xl">Bestsellers</h2>
-          <ViewAllPill href="/products" />
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {bestsellers.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+      {bestsellers.length > 0 ? (
+        <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+          <div className="mb-4 flex items-center justify-between sm:mb-6">
+            <h2 className="font-heading text-xl sm:text-2xl">Bestsellers</h2>
+            <ViewAllPill href="/products" />
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            {bestsellers.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <FaqAccordion />
     </div>
