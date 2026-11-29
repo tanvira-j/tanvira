@@ -11,7 +11,7 @@ export const productCardFields = /* groq */ `{
   "slug": coalesce(slug.current, ""),
   "price": coalesce(round(price * 100), 0),
   "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),
-  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, "") }, []),
+  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),
   "isBundle": coalesce(isBundle, false),
   "stock": coalesce(stock, 0),
   "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)
@@ -64,7 +64,7 @@ export const PRODUCT_BY_SLUG_QUERY = defineQuery(`
     "slug": slug.current,
     "price": round(price * 100),
     "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),
-    "images": images[]{ "url": asset->url, alt },
+    "images": images[]{ "url": asset->url, alt, "lqip": asset->metadata.lqip },
     description,
     isBundle,
     "bundleItems": bundleItems[]-> ${productCardFields},
@@ -90,7 +90,7 @@ export const ACTIVE_BANNERS_QUERY = defineQuery(`
   *[_type == "banner" && isActive == true && placement == $placement]
     | order(displayOrder asc){
     "id": _id,
-    "image": image{ "url": asset->url, alt },
+    "image": image{ "url": asset->url, alt, "lqip": asset->metadata.lqip },
     headline,
     subtext,
     ctaLabel,

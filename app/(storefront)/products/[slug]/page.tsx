@@ -5,6 +5,7 @@ import { PdpAddToCart } from "@/components/storefront/pdp-add-to-cart"
 import { ProductCard, type ProductCardData } from "@/components/storefront/product-card"
 import { RichText } from "@/components/storefront/rich-text"
 import { formatRupees } from "@/lib/format"
+import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 import { sanityFetch } from "@/sanity/lib/live"
 import { PRODUCT_BY_SLUG_QUERY, RELATED_PRODUCTS_QUERY } from "@/lib/sanity/queries"
 import type { ProductDetail } from "@/lib/sanity/types"
@@ -46,6 +47,7 @@ export default async function ProductDetailPage({
                 priority
                 sizes="(min-width: 640px) 50vw, 100vw"
                 className="object-cover"
+                {...getBlurPlaceholderProps(product.images[0].lqip)}
               />
             ) : null}
             {hasDiscount ? (
@@ -56,12 +58,18 @@ export default async function ProductDetailPage({
           </div>
           {product.images && product.images.length > 1 ? (
             <div className="flex gap-2 overflow-x-auto">
-              {product.images.slice(1).map((img: { url: string; alt?: string }, i: number) => (
+              {product.images.slice(1).map((img, i) => (
                 <div
                   key={i}
                   className="relative size-16 shrink-0 overflow-hidden rounded-md bg-muted"
                 >
-                  <Image src={img.url} alt={img.alt ?? product.name} fill className="object-cover" />
+                  <Image
+                    src={img.url}
+                    alt={img.alt ?? product.name}
+                    fill
+                    className="object-cover"
+                    {...getBlurPlaceholderProps(img.lqip)}
+                  />
                 </div>
               ))}
             </div>
@@ -88,6 +96,7 @@ export default async function ProductDetailPage({
               name={product.name}
               price={product.price}
               image={product.images?.[0]?.url}
+              imageBlurDataURL={product.images?.[0]?.lqip}
               slug={product.slug}
               stock={product.stock}
             />

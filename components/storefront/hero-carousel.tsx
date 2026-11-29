@@ -14,10 +14,11 @@ import {
 } from "@/components/ui/carousel"
 import { cn } from "@/lib/utils"
 import type { Banner } from "@/lib/sanity/types"
+import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 
 const DEFAULT_SLIDE: Banner = {
   id: "default",
-  image: { url: "", alt: null },
+  image: { url: "", alt: null, lqip: null },
   subtext:
     "Discover our curated collection of premium products, designed to elevate your everyday experience.",
   headline: "Everyday elegance, made accessible",
@@ -92,6 +93,7 @@ function HeroSlide({ banner }: { banner: Banner }) {
           priority
           loading="eager"
           className="object-cover"
+          {...getBlurPlaceholderProps(banner.image.lqip)}
         />
       ) : null}
       <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/15 to-transparent" />

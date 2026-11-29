@@ -5,6 +5,7 @@ import { Minus, Plus, X } from "lucide-react"
 
 import { type CartItem, useCart } from "@/lib/cart/cart-context"
 import { formatRupees } from "@/lib/format"
+import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 
 export function CartLineItemRow({ item }: { item: CartItem }) {
   const { updateQty, removeItem } = useCart()
@@ -19,6 +20,7 @@ export function CartLineItemRow({ item }: { item: CartItem }) {
             fill
             sizes="80px"
             className="object-cover"
+            {...getBlurPlaceholderProps(item.imageBlurDataURL)}
           />
         ) : null}
       </div>

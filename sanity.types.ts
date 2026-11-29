@@ -12,386 +12,416 @@
  * ---------------------------------------------------------------------------------
  */
 
-export declare const internalGroqTypeReferenceTo: unique symbol;
+export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: schema.json
 export type PromoCode = {
-  _id: string;
-  _type: "promoCode";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  code?: string;
-  discountType?: "flat" | "percent";
-  value?: number;
-  validFrom?: string;
-  validTo?: string;
-  usageLimit?: number;
-  perUserLimit?: number;
-  isActive?: boolean;
-};
+  _id: string
+  _type: "promoCode"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  code?: string
+  discountType?: "flat" | "percent"
+  value?: number
+  validFrom?: string
+  validTo?: string
+  usageLimit?: number
+  perUserLimit?: number
+  isActive?: boolean
+}
 
 export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
+}
 
 export type Banner = {
-  _id: string;
-  _type: "banner";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
+  _id: string
+  _type: "banner"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
   image?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
-  headline?: string;
-  subtext?: string;
-  ctaLabel?: string;
-  ctaLink?: string;
-  placement?: "hero" | "collection";
-  displayOrder?: number;
-  isActive?: boolean;
-};
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: "image"
+  }
+  headline?: string
+  subtext?: string
+  ctaLabel?: string
+  ctaLink?: string
+  placement?: "hero" | "collection"
+  displayOrder?: number
+  isActive?: boolean
+}
 
 export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
+  _type: "sanity.imageCrop"
+  top?: number
+  bottom?: number
+  left?: number
+  right?: number
+}
 
 export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
+  _type: "sanity.imageHotspot"
+  x?: number
+  y?: number
+  height?: number
+  width?: number
+}
 
 export type CategoryReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "category";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "category"
+}
 
 export type ProductReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "product";
-};
+  _ref: string
+  _type: "reference"
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: "product"
+}
 
 export type Product = {
-  _id: string;
-  _type: "product";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  slug?: Slug;
+  _id: string
+  _type: "product"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  slug?: Slug
   images?: Array<{
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-    _key: string;
-  }>;
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: "image"
+    _key: string
+  }>
   description?: Array<{
     children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "normal" | "h4";
-    listItem?: "bullet";
+      marks?: Array<string>
+      text?: string
+      _type: "span"
+      _key: string
+    }>
+    style?: "normal" | "h4"
+    listItem?: "bullet"
     markDefs?: Array<{
-      href?: string;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  }>;
-  price?: number;
-  compareAtPrice?: number;
-  category?: CategoryReference;
-  isBundle?: boolean;
-  bundleItems?: Array<{
-    _key: string;
-  } & ProductReference>;
-  stock?: number;
-  isActive?: boolean;
-};
+      href?: string
+      _type: "link"
+      _key: string
+    }>
+    level?: number
+    _type: "block"
+    _key: string
+  }>
+  price?: number
+  compareAtPrice?: number
+  category?: CategoryReference
+  isBundle?: boolean
+  bundleItems?: Array<
+    {
+      _key: string
+    } & ProductReference
+  >
+  stock?: number
+  isActive?: boolean
+}
 
 export type Category = {
-  _id: string;
-  _type: "category";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  slug?: Slug;
-  displayOrder?: number;
-};
+  _id: string
+  _type: "category"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  name?: string
+  slug?: Slug
+  displayOrder?: number
+}
 
 export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
+  _type: "slug"
+  current?: string
+  source?: string
+}
 
 export type SanityImagePaletteSwatch = {
-  _type: "sanity.imagePaletteSwatch";
-  background?: string;
-  foreground?: string;
-  population?: number;
-  title?: string;
-};
+  _type: "sanity.imagePaletteSwatch"
+  background?: string
+  foreground?: string
+  population?: number
+  title?: string
+}
 
 export type SanityImagePalette = {
-  _type: "sanity.imagePalette";
-  darkMuted?: SanityImagePaletteSwatch;
-  lightVibrant?: SanityImagePaletteSwatch;
-  darkVibrant?: SanityImagePaletteSwatch;
-  vibrant?: SanityImagePaletteSwatch;
-  dominant?: SanityImagePaletteSwatch;
-  lightMuted?: SanityImagePaletteSwatch;
-  muted?: SanityImagePaletteSwatch;
-};
+  _type: "sanity.imagePalette"
+  darkMuted?: SanityImagePaletteSwatch
+  lightVibrant?: SanityImagePaletteSwatch
+  darkVibrant?: SanityImagePaletteSwatch
+  vibrant?: SanityImagePaletteSwatch
+  dominant?: SanityImagePaletteSwatch
+  lightMuted?: SanityImagePaletteSwatch
+  muted?: SanityImagePaletteSwatch
+}
 
 export type SanityImageDimensions = {
-  _type: "sanity.imageDimensions";
-  height?: number;
-  width?: number;
-  aspectRatio?: number;
-};
+  _type: "sanity.imageDimensions"
+  height?: number
+  width?: number
+  aspectRatio?: number
+}
 
 export type SanityImageMetadata = {
-  _type: "sanity.imageMetadata";
-  location?: Geopoint;
-  dimensions?: SanityImageDimensions;
-  palette?: SanityImagePalette;
-  lqip?: string;
-  blurHash?: string;
-  thumbHash?: string;
-  hasAlpha?: boolean;
-  isOpaque?: boolean;
-};
+  _type: "sanity.imageMetadata"
+  location?: Geopoint
+  dimensions?: SanityImageDimensions
+  palette?: SanityImagePalette
+  lqip?: string
+  blurHash?: string
+  thumbHash?: string
+  hasAlpha?: boolean
+  isOpaque?: boolean
+}
 
 export type SanityFileAsset = {
-  _id: string;
-  _type: "sanity.fileAsset";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  originalFilename?: string;
-  label?: string;
-  title?: string;
-  description?: string;
-  altText?: string;
-  sha1hash?: string;
-  extension?: string;
-  mimeType?: string;
-  size?: number;
-  assetId?: string;
-  uploadId?: string;
-  path?: string;
-  url?: string;
-  source?: SanityAssetSourceData;
-};
+  _id: string
+  _type: "sanity.fileAsset"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  originalFilename?: string
+  label?: string
+  title?: string
+  description?: string
+  altText?: string
+  sha1hash?: string
+  extension?: string
+  mimeType?: string
+  size?: number
+  assetId?: string
+  uploadId?: string
+  path?: string
+  url?: string
+  source?: SanityAssetSourceData
+}
 
 export type SanityAssetSourceData = {
-  _type: "sanity.assetSourceData";
-  name?: string;
-  id?: string;
-  url?: string;
-};
+  _type: "sanity.assetSourceData"
+  name?: string
+  id?: string
+  url?: string
+}
 
 export type SanityImageAsset = {
-  _id: string;
-  _type: "sanity.imageAsset";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  originalFilename?: string;
-  label?: string;
-  title?: string;
-  description?: string;
-  altText?: string;
-  sha1hash?: string;
-  extension?: string;
-  mimeType?: string;
-  size?: number;
-  assetId?: string;
-  uploadId?: string;
-  path?: string;
-  url?: string;
-  metadata?: SanityImageMetadata;
-  source?: SanityAssetSourceData;
-};
+  _id: string
+  _type: "sanity.imageAsset"
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  originalFilename?: string
+  label?: string
+  title?: string
+  description?: string
+  altText?: string
+  sha1hash?: string
+  extension?: string
+  mimeType?: string
+  size?: number
+  assetId?: string
+  uploadId?: string
+  path?: string
+  url?: string
+  metadata?: SanityImageMetadata
+  source?: SanityAssetSourceData
+}
 
 export type Geopoint = {
-  _type: "geopoint";
-  lat?: number;
-  lng?: number;
-  alt?: number;
-};
+  _type: "geopoint"
+  lat?: number
+  lng?: number
+  alt?: number
+}
 
-export type AllSanitySchemaTypes = PromoCode | SanityImageAssetReference | Banner | SanityImageCrop | SanityImageHotspot | CategoryReference | ProductReference | Product | Category | Slug | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes =
+  | PromoCode
+  | SanityImageAssetReference
+  | Banner
+  | SanityImageCrop
+  | SanityImageHotspot
+  | CategoryReference
+  | ProductReference
+  | Product
+  | Category
+  | Slug
+  | SanityImagePaletteSwatch
+  | SanityImagePalette
+  | SanityImageDimensions
+  | SanityImageMetadata
+  | SanityFileAsset
+  | SanityAssetSourceData
+  | SanityImageAsset
+  | Geopoint
 
 // Source: lib/sanity/queries.ts
 // Variable: PRODUCTS_QUERY_NEWEST
-// Query: {    "items": *[_type == "product" && isActive == true    && (!defined($categorySlug) || category->slug.current == $categorySlug)] | order(_createdAt desc) [0...8] {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, "") }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)},    "total": count(*[_type == "product" && isActive == true    && (!defined($categorySlug) || category->slug.current == $categorySlug)])  }
+// Query: {    "items": *[_type == "product" && isActive == true    && (!defined($categorySlug) || category->slug.current == $categorySlug)] | order(_createdAt desc) [0...8] {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)},    "total": count(*[_type == "product" && isActive == true    && (!defined($categorySlug) || category->slug.current == $categorySlug)])  }
 export type PRODUCTS_QUERY_NEWEST_RESULT = {
   items: Array<{
-    id: string;
-    name: string | "";
-    slug: string | "";
-    price: number | 0;
-    compareAtPrice: number | null;
-    images: Array<{
-      url: string | "";
-      alt: string | "";
-    }> | Array<never>;
-    isBundle: boolean | false;
-    stock: number | 0;
-    badge: "bundle" | null;
-  }>;
-  total: number;
-};
+    id: string
+    name: string | ""
+    slug: string | ""
+    price: number | 0
+    compareAtPrice: number | null
+    images:
+      | Array<{
+          url: string | ""
+          alt: string | ""
+          lqip: string | null
+        }>
+      | Array<never>
+    isBundle: boolean | false
+    stock: number | 0
+    badge: "bundle" | null
+  }>
+  total: number
+}
 
 // Source: lib/sanity/queries.ts
 // Variable: PRODUCT_BY_SLUG_QUERY
-// Query: *[_type == "product" && slug.current == $slug && isActive == true][0]{    "id": _id,    name,    "slug": slug.current,    "price": round(price * 100),    "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),    "images": images[]{ "url": asset->url, alt },    description,    isBundle,    "bundleItems": bundleItems[]-> {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, "") }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)},    stock,    "category": category->{ name, "slug": slug.current }  }
+// Query: *[_type == "product" && slug.current == $slug && isActive == true][0]{    "id": _id,    name,    "slug": slug.current,    "price": round(price * 100),    "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),    "images": images[]{ "url": asset->url, alt, "lqip": asset->metadata.lqip },    description,    isBundle,    "bundleItems": bundleItems[]-> {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)},    stock,    "category": category->{ name, "slug": slug.current }  }
 export type PRODUCT_BY_SLUG_QUERY_RESULT = {
-  id: string;
-  name: string | null;
-  slug: string | null;
-  price: number | null;
-  compareAtPrice: number | null;
+  id: string
+  name: string | null
+  slug: string | null
+  price: number | null
+  compareAtPrice: number | null
   images: Array<{
-    url: string | null;
-    alt: string | null;
-  }> | null;
+    url: string | null
+    alt: string | null
+    lqip: string | null
+  }> | null
   description: Array<{
     children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "h4" | "normal";
-    listItem?: "bullet";
+      marks?: Array<string>
+      text?: string
+      _type: "span"
+      _key: string
+    }>
+    style?: "h4" | "normal"
+    listItem?: "bullet"
     markDefs?: Array<{
-      href?: string;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  }> | null;
-  isBundle: boolean | null;
+      href?: string
+      _type: "link"
+      _key: string
+    }>
+    level?: number
+    _type: "block"
+    _key: string
+  }> | null
+  isBundle: boolean | null
   bundleItems: Array<{
-    id: string;
-    name: string | "";
-    slug: string | "";
-    price: number | 0;
-    compareAtPrice: number | null;
-    images: Array<{
-      url: string | "";
-      alt: string | "";
-    }> | Array<never>;
-    isBundle: boolean | false;
-    stock: number | 0;
-    badge: "bundle" | null;
-  }> | null;
-  stock: number | null;
+    id: string
+    name: string | ""
+    slug: string | ""
+    price: number | 0
+    compareAtPrice: number | null
+    images:
+      | Array<{
+          url: string | ""
+          alt: string | ""
+          lqip: string | null
+        }>
+      | Array<never>
+    isBundle: boolean | false
+    stock: number | 0
+    badge: "bundle" | null
+  }> | null
+  stock: number | null
   category: {
-    name: string | null;
-    slug: string | null;
-  } | null;
-} | null;
+    name: string | null
+    slug: string | null
+  } | null
+} | null
 
 // Source: lib/sanity/queries.ts
 // Variable: RELATED_PRODUCTS_QUERY
-// Query: *[_type == "product" && isActive == true && category->slug.current == $categorySlug && slug.current != $slug]    | order(_createdAt desc)[0...4] {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, "") }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)}
+// Query: *[_type == "product" && isActive == true && category->slug.current == $categorySlug && slug.current != $slug]    | order(_createdAt desc)[0...4] {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)}
 export type RELATED_PRODUCTS_QUERY_RESULT = Array<{
-  id: string;
-  name: string | "";
-  slug: string | "";
-  price: number | 0;
-  compareAtPrice: number | null;
-  images: Array<{
-    url: string | "";
-    alt: string | "";
-  }> | Array<never>;
-  isBundle: boolean | false;
-  stock: number | 0;
-  badge: "bundle" | null;
-}>;
+  id: string
+  name: string | ""
+  slug: string | ""
+  price: number | 0
+  compareAtPrice: number | null
+  images:
+    | Array<{
+        url: string | ""
+        alt: string | ""
+        lqip: string | null
+      }>
+    | Array<never>
+  isBundle: boolean | false
+  stock: number | 0
+  badge: "bundle" | null
+}>
 
 // Source: lib/sanity/queries.ts
 // Variable: CATEGORIES_QUERY
 // Query: *[_type == "category"] | order(displayOrder asc){    "id": _id,    name,    "slug": slug.current  }
 export type CATEGORIES_QUERY_RESULT = Array<{
-  id: string;
-  name: string | null;
-  slug: string | null;
-}>;
+  id: string
+  name: string | null
+  slug: string | null
+}>
 
 // Source: lib/sanity/queries.ts
 // Variable: ACTIVE_BANNERS_QUERY
-// Query: *[_type == "banner" && isActive == true && placement == $placement]    | order(displayOrder asc){    "id": _id,    "image": image{ "url": asset->url, alt },    headline,    subtext,    ctaLabel,    ctaLink  }
+// Query: *[_type == "banner" && isActive == true && placement == $placement]    | order(displayOrder asc){    "id": _id,    "image": image{ "url": asset->url, alt, "lqip": asset->metadata.lqip },    headline,    subtext,    ctaLabel,    ctaLink  }
 export type ACTIVE_BANNERS_QUERY_RESULT = Array<{
-  id: string;
+  id: string
   image: {
-    url: string | null;
-    alt: string | null;
-  } | null;
-  headline: string | null;
-  subtext: string | null;
-  ctaLabel: string | null;
-  ctaLink: string | null;
-}>;
+    url: string | null
+    alt: string | null
+    lqip: string | null
+  } | null
+  headline: string | null
+  subtext: string | null
+  ctaLabel: string | null
+  ctaLink: string | null
+}>
 
 // Source: lib/sanity/queries.ts
 // Variable: PROMO_CODE_QUERY
 // Query: *[_type == "promoCode" && code == $code][0]{    code,    discountType,    value,    validFrom,    validTo,    usageLimit,    isActive  }
 export type PROMO_CODE_QUERY_RESULT = {
-  code: string | null;
-  discountType: "flat" | "percent" | null;
-  value: number | null;
-  validFrom: string | null;
-  validTo: string | null;
-  usageLimit: number | null;
-  isActive: boolean | null;
-} | null;
+  code: string | null
+  discountType: "flat" | "percent" | null
+  value: number | null
+  validFrom: string | null
+  validTo: string | null
+  usageLimit: number | null
+  isActive: boolean | null
+} | null
 
 // Query TypeMap
-import "@sanity/client";
+import "@sanity/client"
 declare module "@sanity/client" {
   interface SanityQueries {
-    "\n  {\n    \"items\": *[_type == \"product\" && isActive == true\n    && (!defined($categorySlug) || category->slug.current == $categorySlug)] | order(_createdAt desc) [0...8] {\n  \"id\": _id,\n  \"name\": coalesce(name, \"\"),\n  \"slug\": coalesce(slug.current, \"\"),\n  \"price\": coalesce(round(price * 100), 0),\n  \"compareAtPrice\": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  \"images\": coalesce(images[]{ \"url\": coalesce(asset->url, \"\"), \"alt\": coalesce(alt, \"\") }, []),\n  \"isBundle\": coalesce(isBundle, false),\n  \"stock\": coalesce(stock, 0),\n  \"badge\": select(isBundle => \"bundle\", defined(*[_type == \"promoCode\" && isActive][0]) => null, null)\n},\n    \"total\": count(*[_type == \"product\" && isActive == true\n    && (!defined($categorySlug) || category->slug.current == $categorySlug)])\n  }\n": PRODUCTS_QUERY_NEWEST_RESULT;
-    "\n  *[_type == \"product\" && slug.current == $slug && isActive == true][0]{\n    \"id\": _id,\n    name,\n    \"slug\": slug.current,\n    \"price\": round(price * 100),\n    \"compareAtPrice\": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n    \"images\": images[]{ \"url\": asset->url, alt },\n    description,\n    isBundle,\n    \"bundleItems\": bundleItems[]-> {\n  \"id\": _id,\n  \"name\": coalesce(name, \"\"),\n  \"slug\": coalesce(slug.current, \"\"),\n  \"price\": coalesce(round(price * 100), 0),\n  \"compareAtPrice\": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  \"images\": coalesce(images[]{ \"url\": coalesce(asset->url, \"\"), \"alt\": coalesce(alt, \"\") }, []),\n  \"isBundle\": coalesce(isBundle, false),\n  \"stock\": coalesce(stock, 0),\n  \"badge\": select(isBundle => \"bundle\", defined(*[_type == \"promoCode\" && isActive][0]) => null, null)\n},\n    stock,\n    \"category\": category->{ name, \"slug\": slug.current }\n  }\n": PRODUCT_BY_SLUG_QUERY_RESULT;
-    "\n  *[_type == \"product\" && isActive == true && category->slug.current == $categorySlug && slug.current != $slug]\n    | order(_createdAt desc)[0...4] {\n  \"id\": _id,\n  \"name\": coalesce(name, \"\"),\n  \"slug\": coalesce(slug.current, \"\"),\n  \"price\": coalesce(round(price * 100), 0),\n  \"compareAtPrice\": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  \"images\": coalesce(images[]{ \"url\": coalesce(asset->url, \"\"), \"alt\": coalesce(alt, \"\") }, []),\n  \"isBundle\": coalesce(isBundle, false),\n  \"stock\": coalesce(stock, 0),\n  \"badge\": select(isBundle => \"bundle\", defined(*[_type == \"promoCode\" && isActive][0]) => null, null)\n}\n": RELATED_PRODUCTS_QUERY_RESULT;
-    "\n  *[_type == \"category\"] | order(displayOrder asc){\n    \"id\": _id,\n    name,\n    \"slug\": slug.current\n  }\n": CATEGORIES_QUERY_RESULT;
-    "\n  *[_type == \"banner\" && isActive == true && placement == $placement]\n    | order(displayOrder asc){\n    \"id\": _id,\n    \"image\": image{ \"url\": asset->url, alt },\n    headline,\n    subtext,\n    ctaLabel,\n    ctaLink\n  }\n": ACTIVE_BANNERS_QUERY_RESULT;
-    "\n  *[_type == \"promoCode\" && code == $code][0]{\n    code,\n    discountType,\n    value,\n    validFrom,\n    validTo,\n    usageLimit,\n    isActive\n  }\n": PROMO_CODE_QUERY_RESULT;
+    '\n  {\n    "items": *[_type == "product" && isActive == true\n    && (!defined($categorySlug) || category->slug.current == $categorySlug)] | order(_createdAt desc) [0...8] {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n},\n    "total": count(*[_type == "product" && isActive == true\n    && (!defined($categorySlug) || category->slug.current == $categorySlug)])\n  }\n': PRODUCTS_QUERY_NEWEST_RESULT
+    '\n  *[_type == "product" && slug.current == $slug && isActive == true][0]{\n    "id": _id,\n    name,\n    "slug": slug.current,\n    "price": round(price * 100),\n    "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n    "images": images[]{ "url": asset->url, alt, "lqip": asset->metadata.lqip },\n    description,\n    isBundle,\n    "bundleItems": bundleItems[]-> {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n},\n    stock,\n    "category": category->{ name, "slug": slug.current }\n  }\n': PRODUCT_BY_SLUG_QUERY_RESULT
+    '\n  *[_type == "product" && isActive == true && category->slug.current == $categorySlug && slug.current != $slug]\n    | order(_createdAt desc)[0...4] {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n}\n': RELATED_PRODUCTS_QUERY_RESULT
+    '\n  *[_type == "category"] | order(displayOrder asc){\n    "id": _id,\n    name,\n    "slug": slug.current\n  }\n': CATEGORIES_QUERY_RESULT
+    '\n  *[_type == "banner" && isActive == true && placement == $placement]\n    | order(displayOrder asc){\n    "id": _id,\n    "image": image{ "url": asset->url, alt, "lqip": asset->metadata.lqip },\n    headline,\n    subtext,\n    ctaLabel,\n    ctaLink\n  }\n': ACTIVE_BANNERS_QUERY_RESULT
+    '\n  *[_type == "promoCode" && code == $code][0]{\n    code,\n    discountType,\n    value,\n    validFrom,\n    validTo,\n    usageLimit,\n    isActive\n  }\n': PROMO_CODE_QUERY_RESULT
   }
 }
-

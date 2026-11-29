@@ -9,6 +9,7 @@ import {
   ACTIVE_BANNERS_QUERY,
   PRODUCTS_QUERY_NEWEST,
 } from "@/lib/sanity/queries"
+import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 import { sanityFetch } from "@/sanity/lib/live"
 
 export default async function LandingPage() {
@@ -51,6 +52,7 @@ export default async function LandingPage() {
                     fill
                     sizes="(min-width: 640px) 25vw, 112px"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    {...getBlurPlaceholderProps(banner.image.lqip)}
                   />
                 ) : null}
                 <div className="absolute inset-0 flex items-end bg-linear-to-t from-black/60 to-transparent p-2">

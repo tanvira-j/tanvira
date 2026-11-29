@@ -10,6 +10,7 @@ export interface CartItem {
   price: number // paise
   qty: number
   image?: string
+  imageBlurDataURL?: string | null
   slug: string
 }
 

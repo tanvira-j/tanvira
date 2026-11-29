@@ -6,6 +6,7 @@ import { toast } from "sonner"
 
 import { useCart } from "@/lib/cart/cart-context"
 import { formatRupees } from "@/lib/format"
+import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 
 export interface ProductCardData {
   id: string
@@ -13,7 +14,7 @@ export interface ProductCardData {
   slug: string
   price: number // paise
   compareAtPrice?: number | null // paise
-  images: { url: string; alt?: string }[]
+  images: { url: string; alt?: string; lqip?: string | null }[]
   isBundle?: boolean
   stock: number
 }
@@ -37,6 +38,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       name: product.name,
       price: product.price,
       image: image?.url,
+      imageBlurDataURL: image?.lqip,
       slug: product.slug,
     })
     toast.success(`${product.name} added to cart`)
@@ -55,6 +57,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            {...getBlurPlaceholderProps(image.lqip)}
           />
         ) : null}
 

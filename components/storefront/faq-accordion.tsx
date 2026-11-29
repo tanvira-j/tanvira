@@ -9,16 +9,17 @@ const FAQS = [
   {
     question: "How long does delivery take?",
     answer:
-      "Most orders are dispatched within 1–2 business days and delivered within 4–7 business days across India.",
+      "Most orders are dispatched within 1-2 business days and delivered within 7-10 business days across India.",
   },
   {
     question: "Is Cash on Delivery available?",
-    answer: "Yes, COD is available on all orders alongside online payment options.",
+    answer:
+      "Yes, COD is available on all orders alongside online payment options.",
   },
   {
-    question: "What is your return policy?",
+    question: "How is my order shipped?",
     answer:
-      "We offer easy 7-day returns on unused items in their original packaging. See our Shipping & Returns page for details.",
+      "We ship all orders via trusted courier partners. You will receive a tracking link once your order is dispatched.",
   },
   {
     question: "Are the materials skin-friendly?",

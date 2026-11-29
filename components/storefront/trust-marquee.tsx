@@ -1,13 +1,14 @@
 const BADGES = [
-  "COD Available",
-  "Easy 7-Day Returns",
   "Skin-Friendly Materials",
   "Secure Checkout",
+  "Easy Customer Support",
+  "Fast Shipping",
+  "Sustainable Practices",
 ]
 
 // Static copy, doubled so the CSS animation can loop seamlessly.
 export function TrustMarquee() {
-  const items = [...BADGES, ...BADGES]
+  const items = [...BADGES, ...BADGES, ...BADGES, ...BADGES]
 
   return (
     <div className="overflow-hidden border-b border-border bg-muted py-2">

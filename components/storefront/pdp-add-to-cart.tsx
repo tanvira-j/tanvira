@@ -11,6 +11,7 @@ export function PdpAddToCart({
   name,
   price,
   image,
+  imageBlurDataURL,
   slug,
   stock,
 }: {
@@ -18,6 +19,7 @@ export function PdpAddToCart({
   name: string
   price: number
   image?: string
+  imageBlurDataURL?: string | null
   slug: string
   stock: number
 }) {
@@ -26,7 +28,7 @@ export function PdpAddToCart({
   const outOfStock = stock <= 0
 
   function handleAdd() {
-    addItem({ productId, name, price, image, slug })
+    addItem({ productId, name, price, image, imageBlurDataURL, slug })
     toast.success(`${name} added to cart`)
     setAdded(true)
     setTimeout(() => setAdded(false), 1500)
