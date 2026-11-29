@@ -38,6 +38,11 @@ export const PRODUCTS_QUERY_NEWEST = defineQuery(`
   }
 `)
 
+export const BESTSELLERS_QUERY = defineQuery(`
+  *[_type == "product" && isActive == true && isBestSeller == true]
+    | order(_createdAt desc)[0...8] ${productCardFields}
+`)
+
 export function paginatedProductsQuery(
   sort: "newest" | "price-asc" | "price-desc",
   start: number,

@@ -721,6 +721,13 @@
         },
         "optional": true
       },
+      "isBestSeller": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "isBundle": {
         "type": "objectAttribute",
         "value": {

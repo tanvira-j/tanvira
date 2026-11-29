@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/storefront/product-card"
 import { ViewAllPill } from "@/components/storefront/view-all-pill"
 import {
   ACTIVE_BANNERS_QUERY,
-  PRODUCTS_QUERY_NEWEST,
+  BESTSELLERS_QUERY,
 } from "@/lib/sanity/queries"
 import { getBlurPlaceholderProps } from "@/sanity/lib/image"
 import { sanityFetch } from "@/sanity/lib/live"
@@ -19,15 +19,12 @@ export default async function LandingPage() {
       query: ACTIVE_BANNERS_QUERY,
       params: { placement: "collection" },
     }),
-    sanityFetch({
-      query: PRODUCTS_QUERY_NEWEST,
-      params: { categorySlug: null },
-    }),
+    sanityFetch({ query: BESTSELLERS_QUERY }),
   ])
 
   const heroBanners = heroResult.data
   const collectionBanners = collectionResult.data
-  const { items: bestsellers } = productsResult.data
+  const bestsellers = productsResult.data
 
   return (
     <div>

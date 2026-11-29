@@ -94,6 +94,12 @@ export const product = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'isBestSeller',
+      title: 'Best seller',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'isBundle',
       title: 'Is this a bundle?',
       type: 'boolean',

@@ -129,6 +129,7 @@ export type Product = {
   price?: number
   compareAtPrice?: number
   category?: CategoryReference
+  isBestSeller?: boolean
   isBundle?: boolean
   bundleItems?: Array<
     {
@@ -298,6 +299,27 @@ export type PRODUCTS_QUERY_NEWEST_RESULT = {
 }
 
 // Source: lib/sanity/queries.ts
+// Variable: BESTSELLERS_QUERY
+// Query: *[_type == "product" && isActive == true && isBestSeller == true]    | order(_createdAt desc)[0...8] {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)}
+export type BESTSELLERS_QUERY_RESULT = Array<{
+  id: string
+  name: string | ""
+  slug: string | ""
+  price: number | 0
+  compareAtPrice: number | null
+  images:
+    | Array<{
+        url: string | ""
+        alt: string | ""
+        lqip: string | null
+      }>
+    | Array<never>
+  isBundle: boolean | false
+  stock: number | 0
+  badge: "bundle" | null
+}>
+
+// Source: lib/sanity/queries.ts
 // Variable: PRODUCT_BY_SLUG_QUERY
 // Query: *[_type == "product" && slug.current == $slug && isActive == true][0]{    "id": _id,    name,    "slug": slug.current,    "price": round(price * 100),    "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),    "images": images[]{ "url": asset->url, alt, "lqip": asset->metadata.lqip },    description,    isBundle,    "bundleItems": bundleItems[]-> {  "id": _id,  "name": coalesce(name, ""),  "slug": coalesce(slug.current, ""),  "price": coalesce(round(price * 100), 0),  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),  "isBundle": coalesce(isBundle, false),  "stock": coalesce(stock, 0),  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)},    stock,    "category": category->{ name, "slug": slug.current }  }
 export type PRODUCT_BY_SLUG_QUERY_RESULT = {
@@ -418,6 +440,7 @@ import "@sanity/client"
 declare module "@sanity/client" {
   interface SanityQueries {
     '\n  {\n    "items": *[_type == "product" && isActive == true\n    && (!defined($categorySlug) || category->slug.current == $categorySlug)] | order(_createdAt desc) [0...8] {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n},\n    "total": count(*[_type == "product" && isActive == true\n    && (!defined($categorySlug) || category->slug.current == $categorySlug)])\n  }\n': PRODUCTS_QUERY_NEWEST_RESULT
+    '\n  *[_type == "product" && isActive == true && isBestSeller == true]\n    | order(_createdAt desc)[0...8] {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n}\n': BESTSELLERS_QUERY_RESULT
     '\n  *[_type == "product" && slug.current == $slug && isActive == true][0]{\n    "id": _id,\n    name,\n    "slug": slug.current,\n    "price": round(price * 100),\n    "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n    "images": images[]{ "url": asset->url, alt, "lqip": asset->metadata.lqip },\n    description,\n    isBundle,\n    "bundleItems": bundleItems[]-> {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n},\n    stock,\n    "category": category->{ name, "slug": slug.current }\n  }\n': PRODUCT_BY_SLUG_QUERY_RESULT
     '\n  *[_type == "product" && isActive == true && category->slug.current == $categorySlug && slug.current != $slug]\n    | order(_createdAt desc)[0...4] {\n  "id": _id,\n  "name": coalesce(name, ""),\n  "slug": coalesce(slug.current, ""),\n  "price": coalesce(round(price * 100), 0),\n  "compareAtPrice": select(defined(compareAtPrice) => round(compareAtPrice * 100), null),\n  "images": coalesce(images[]{ "url": coalesce(asset->url, ""), "alt": coalesce(alt, ""), "lqip": asset->metadata.lqip }, []),\n  "isBundle": coalesce(isBundle, false),\n  "stock": coalesce(stock, 0),\n  "badge": select(isBundle => "bundle", defined(*[_type == "promoCode" && isActive][0]) => null, null)\n}\n': RELATED_PRODUCTS_QUERY_RESULT
     '\n  *[_type == "category"] | order(displayOrder asc){\n    "id": _id,\n    name,\n    "slug": slug.current\n  }\n': CATEGORIES_QUERY_RESULT
